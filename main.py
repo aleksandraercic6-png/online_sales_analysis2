@@ -1,5 +1,7 @@
-﻿from product import Product
+﻿import random
+from product import Product
 from product_manager import ProductManager
+from cart import Cart
 
 def main():
     manager = ProductManager()
@@ -13,6 +15,12 @@ def main():
     manager.add_product(p2)
     manager.add_product(p3)
     manager.add_product(p4)
+
+    cart = Cart()
+    for prod in random.sample(manager.products, 3):
+        cart.add_to_cart(prod, 1)
+
+    cart.display_cart()
 
 if __name__ == "__main__":
     main()
